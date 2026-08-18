@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Happy Birthday Safira 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Caveat:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --brown:#3D1F0A;--brown-mid:#6B3A1F;--brown-light:#A0622A;
+  --cream-warm:#FDF6EC;--cream2:#F5EDD8;--gold:#C9A84C;--gold-light:#E8CC80;
+  --parchment:#EFE0C0;--rose:#D4607A;--deep-rose:#8B2040;
+  --pink:#F9C9D4;--lace:#F5F0E8;--text-dark:#2A1005;
+  --shadow:rgba(30,10,0,.22);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Lato',sans-serif;background:#0a0005;overflow-x:hidden}
+
+/* ══ PETALS ══ */
+.petals{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.petal{position:absolute;top:-30px;border-radius:50% 0 50% 0;animation:fall linear infinite}
+@keyframes fall{0%{top:-30px;opacity:.8;transform:translateX(0) rotate(0)}100%{top:110vh;opacity:0;transform:translateX(50px) rotate(360deg)}}
+
+/* ══ LOCK SCREEN ══ */
+#lock{
+  position:fixed;inset:0;z-index:9999;
+  background:linear-gradient(150deg,#FCE4EC,#F8BBD9 50%,#FFCDD2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  transition:opacity .7s,transform .7s;
+}
+#lock.out{opacity:0;transform:scale(1.06);pointer-events:none}
+.lock-deco{font-size:52px;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.lock-title{font-family:'Caveat',cursive;font-size:clamp(26px,6vw,38px);color:var(--deep-rose);text-align:center;line-height:1.35;padding:0 24px}
+.lock-sub{font-size:13px;color:var(--rose);letter-spacing:.06em}
+.pin-dots{display:flex;gap:14px}
+.pin-dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--rose);background:transparent;transition:background .18s}
+.pin-dot.on{background:var(--rose)}
+.keypad{display:grid;grid-template-columns:repeat(3,68px);gap:10px}
+.key{height:68px;border-radius:50%;border:2px solid rgba(160,48,80,.2);background:rgba(255,255,255,.55);backdrop-filter:blur(4px);font-size:21px;font-weight:700;color:var(--deep-rose);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,transform .1s}
+.key:hover{background:rgba(249,201,212,.5)}.key:active{transform:scale(.91)}
+.pin-hint{font-family:'Caveat',cursive;font-size:15px;color:var(--rose);opacity:.75;text-align:center;padding:0 20px}
+.pin-err{font-size:13px;color:#b71c1c;min-height:16px;text-align:center}
+@keyframes shake{0%,100%{transform:translateX(0)}25%,75%{transform:translateX(-9px)}50%{transform:translateX(9px)}}
+
+/* ══ SCROLL REVEAL ══ */
+.rev{opacity:0;transform:translateY(52px);transition:opacity .9s ease,transform .9s ease}
+.rev.in{opacity:1;transform:translateY(0)}
+.rev-l{opacity:0;transform:translateX(-52px);transition:opacity .9s ease,transform .9s ease}
+.rev-l.in{opacity:1;transform:translateX(0)}
+.rev-r{opacity:0;transform:translateX(52px);transition:opacity .9s ease,transform .9s ease}
+.rev-r.in{opacity:1;transform:translateX(0)}
+.rev-s{opacity:0;transform:scale(.85);transition:opacity .9s ease,transform .9s ease}
+.rev-s.in{opacity:1;transform:scale(1)}
+.d1{transition-delay:.1s}.d2{transition-delay:.25s}.d3{transition-delay:.42s}
+.d4{transition-delay:.6s}.d5{transition-delay:.8s}.d6{transition-delay:1s}
+
+/* ══════════════════════════════════════
+   SECTION 1 — CINEMATIC HERO
+══════════════════════════════════════ */
+#s1{
+  position:relative;width:100%;height:100svh;
+  display:flex;align-items:flex-end;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(160deg,#1a0510 0%,#3a0820 40%,#6b1030 100%);
+  background-size:cover;background-position:center top;
+}
+/* [GANTI] uncomment & isi src foto Safira:
+.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;filter:brightness(.6) contrast(1.05)}
+*/
+.hero-overlay{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(to top, rgba(5,0,10,.92) 0%, rgba(5,0,10,.45) 45%, transparent 75%),
+    linear-gradient(to right, rgba(5,0,10,.35) 0%, transparent 60%);
+}
+.hero-usia{
+  position:absolute;right:5%;top:18%;z-index:2;
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:clamp(80px,22vw,160px);font-weight:700;
+  color:rgba(255,255,255,.06);line-height:1;letter-spacing:-4px;
+  /* [GANTI] angka usia */
+}
+.hero-usia-vis{
+  position:absolute;right:7%;top:20%;z-index:3;
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:clamp(52px,14vw,100px);font-weight:700;
+  color:rgba(255,255,255,.82);line-height:1;
+  text-shadow:0 2px 30px rgba(0,0,0,.5);
+}
+.hero-content{
+  position:relative;z-index:4;
+  padding:0 28px 52px;width:100%;
+}
+.hero-happy{
+  font-family:'Playfair Display',serif;font-weight:700;
+  font-size:clamp(38px,9vw,82px);
+  color:white;line-height:.95;letter-spacing:1px;
+  text-transform:uppercase;
+  text-shadow:0 2px 20px rgba(0,0,0,.5);
+}
+.hero-name{
+  font-family:'Playfair Display',serif;font-style:italic;font-weight:400;
+  font-size:clamp(28px,6vw,52px);
+  color:var(--pink);margin-top:6px;
+  text-shadow:0 2px 20px rgba(0,0,0,.5);
+}
+.hero-date{
+  font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.45);
+  text-transform:uppercase;margin-top:10px;
+  /* [GANTI] tanggal */
+}
+.hero-scroll-cue{
+  position:absolute;bottom:20px;left:50%;transform:translateX(-50%);
+  z-index:4;display:flex;flex-direction:column;align-items:center;gap:5px;
+  color:rgba(255,255,255,.3);font-size:11px;letter-spacing:.12em;
+  animation:sbounce 2s ease-in-out infinite;
+}
+@keyframes sbounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* ══════════════════════════════════════
+   SECTION 2 — SCRAPBOOK (VINTAGE BROWN)
+══════════════════════════════════════ */
+#s2{
+  background:var(--cream-warm);
+  padding:70px 0 90px;position:relative;overflow:hidden;
+}
+/* decorative top border */
+#s2::before{
+  content:'';display:block;width:100%;height:8px;
+  background:repeating-linear-gradient(90deg,var(--gold),var(--gold) 12px,var(--parchment) 12px,var(--parchment) 24px);
+  position:absolute;top:0;left:0;
+}
+.s2-hdr{text-align:center;padding:0 24px;margin-bottom:44px}
+.s2-eye{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--brown-light);margin-bottom:8px}
+.s2-ttl{font-family:'Playfair Display',serif;font-size:clamp(26px,5.5vw,42px);color:var(--brown)}
+
+/* SCRAPBOOK OUTER */
+.sb-outer{position:relative;
+  width:100vw;
+  overflow:hidden}
+.sb-track{
+  display:flex;
+  transition:transform .6s cubic-bezier(.77,0,.175,1);
+  will-change:transform;
+  width: max-content;
+  flex-wrap: nowrap; /* prevent stacking vertically */
+  align-items: stretch;
+}
+
+/* EACH PAGE — spiral book look */
+.sb-page{
+  min-width:100vw;height:min(75vh,540px);
+  display:flex;align-items:stretch;justify-content:center;
+  flex-shrink:0;position:relative;padding:0 16px;
+}
+.book-spread{
+  width:100vw;
+  min-width:100vw;
+  max-width:100vw;
+  height:min(75vh,540px);
+  display:flex;align-items:stretch;justify-content: center;
+  flex-shrink:0;flex-grow:0;
+  position:relative;
+  box-shadow:0 8px 40px rgba(0,0,0,.28);
+  border-radius:2px;
+}
+
+/* LEFT PAGE */
+.page-left{
+  flex:1;background:var(--brown);position:relative;overflow:hidden;
+  border-radius:3px 0 0 3px;
+}
+.page-left::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 30%,rgba(255,220,100,.06),transparent 60%);
+  pointer-events:none;
+}
+
+/* RIGHT PAGE — lace/parchment */
+.page-right{
+  flex:1;background:var(--lace);position:relative;overflow:hidden;
+  border-radius:0 3px 3px 0;
+}
+.page-right::before{
+  content:'';position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(0deg,transparent,transparent 24px,rgba(0,0,0,.03) 25px);
+  pointer-events:none;
+}
+
+/* SPIRAL SPINE */
+.spine{
+  width:22px;background:var(--cream2);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;
+  padding:10px 0;z-index:10;flex-shrink:0;
+  box-shadow:inset -2px 0 4px rgba(0,0,0,.15),inset 2px 0 4px rgba(0,0,0,.15);
+}
+.spiral-ring{
+  width:18px;height:18px;border-radius:50%;
+  border:3px solid #8B7355;background:#C9A87C;
+  box-shadow:0 1px 3px rgba(0,0,0,.3);flex-shrink:0;
+}
+
+/* LACE BORDER on right page */
+.lace-border{
+  position:absolute;top:0;left:0;bottom:0;width:18px;
+  background:
+    repeating-linear-gradient(180deg,
+      transparent 0px,transparent 8px,
+      rgba(255,255,255,.8) 8px,rgba(255,255,255,.8) 10px
+    );
+  border-right:1px solid rgba(180,160,120,.3);
+  z-index:2;
+}
+
+/* ── HEART FRAME ── */
+.heart-frame{
+  position:absolute;z-index:5;
+  display:flex;align-items:center;justify-content:center;
+}
+.heart-frame::before{
+  content:'';position:absolute;inset:-8px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 85 C25 65,2 50,2 28 C2 12,14 2,26 5 C34 7,42 14,50 22 C58 14,66 7,74 5 C86 2,98 12,98 28 C98 50,75 65,50 85Z' fill='none' stroke='%23C9A84C' stroke-width='3' stroke-dasharray='6 3'/%3E%3C/svg%3E") no-repeat center/contain;
+}
+.heart-inner{
+  width:100%;height:100%;
+  clip-path:polygon(50% 5%, 75% 0%, 100% 25%, 100% 50%, 50% 95%, 0% 50%, 0% 25%, 25% 0%);
+  /* approximate heart with css — use actual image for real heart clip */
+  background:#1a0a05;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.heart-photo{
+  width:120%;height:120%;object-fit:cover;
+}
+/* heart clip more realistic */
+.heart-clip{
+  clip-path:path('M 50 80 C 20 60, 0 45, 0 25 C 0 10, 12 0, 26 4 C 34 7, 42 15, 50 24 C 58 15, 66 7, 74 4 C 88 0, 100 10, 100 25 C 100 45, 80 60, 50 80 Z');
+}
+
+/* ── FILM STRIP ── */
+.film-strip{
+  position:absolute;z-index:5;
+  background:#111;border:2px solid #333;
+  display:flex;flex-direction:column;gap:3px;
+  padding:4px;border-radius:2px;
+}
+.film-hole-row{display:flex;justify-content:space-between;padding:0 2px}
+.film-hole{width:6px;height:6px;border-radius:1px;background:#333}
+.film-frame{
+  width:100%;background:#1a1a1a;position:relative;overflow:hidden;
+}
+/* [GANTI] tambah <img> dalam .film-frame */
+
+/* ── PHOTO PLACEHOLDER ── */
+.ph{
+  width:100%;height:100%;background:#1a1a1a;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#555;gap:4px;
+}
+.ph svg{width:22px;height:22px}
+.ph span{font-size:8px;letter-spacing:.1em}
+
+/* ── GOLD TEXT ── */
+.gold-txt{
+  font-family:'Playfair Display',serif;font-style:italic;
+  color:var(--gold);text-shadow:0 1px 3px rgba(0,0,0,.5);
+}
+
+/* ── RIBBON / BOW ── */
+.bow{position:absolute;z-index:8;font-size:24px;filter:drop-shadow(1px 2px 4px rgba(0,0,0,.3))}
+
+/* ── LACE DOILY ── */
+.doily{
+  position:absolute;z-index:4;
+  border-radius:50%;border:6px double rgba(255,255,255,.7);
+  background:rgba(255,255,255,.12);
+  box-shadow:inset 0 0 10px rgba(255,255,255,.2);
+}
+
+/* ── POLAROID ── */
+.polar{
+  position:absolute;z-index:6;
+  background:white;padding:6px 6px 22px;
+  box-shadow:2px 3px 12px rgba(0,0,0,.25);
+}
+.polar .ph2{
+  width:100%;aspect-ratio:1;background:#1a1a1a;
+  display:flex;align-items:center;justify-content:center;
+}
+/* [GANTI] ganti .ph2 isi dengan <img> */
+.polar-cap{font-family:'Caveat',cursive;font-size:10px;color:#555;text-align:center;margin-top:4px}
+
+/* ── STAR DECO ── */
+.star-deco{position:absolute;z-index:3;color:rgba(200,160,60,.3);font-size:14px;pointer-events:none}
+
+/* ── SCRAPBOOK PAGE LABELS ── */
+.page-label{font-family:'Caveat',cursive;font-size:12px;color:rgba(255,255,255,.4);position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:10;letter-spacing:.08em}
+
+/* SB NAV */
+.sb-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px}
+.sb-btn{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--parchment);border:2px solid var(--gold);
+  color:var(--brown);font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 10px var(--shadow);transition:background .15s,transform .1s;
+}
+.sb-btn:hover{background:var(--gold-light)}.sb-btn:active{transform:scale(.9)}.sb-btn:disabled{opacity:.28;pointer-events:none}
+.sb-dots{display:flex;gap:8px}
+.sb-dot{width:9px;height:9px;border-radius:50%;background:var(--parchment);border:1px solid var(--gold);cursor:pointer;transition:background .2s,transform .2s}
+.sb-dot.on{background:var(--gold);transform:scale(1.3)}
+.swipe-h{
+  position:absolute;bottom:6px;left:50%;transform:translateX(-50%);
+  background:rgba(61,31,10,.7);border-radius:99px;padding:4px 14px;
+  font-size:11px;color:var(--gold-light);z-index:50;letter-spacing:.06em;
+  pointer-events:none;transition:opacity 1s;
+}
+.swipe-h.gone{opacity:0}
+
+/* ══════════════════════════════════════
+   SECTION 3 — MOTIVASI & HARAPAN
+══════════════════════════════════════ */
+#s3{
+  background:linear-gradient(160deg,#FFF5F8,#FCE4EC);
+  padding:80px 24px 90px;
+  display:flex;flex-direction:column;align-items:center;gap:48px;
+}
+.s3-hdr{text-align:center}
+.s3-eye{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin-bottom:8px}
+.s3-ttl{font-family:'Playfair Display',serif;font-size:clamp(26px,5.5vw,42px);color:#3D1A2E}
+
+.motiv-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;max-width:900px;width:100%}
+.mc{
+  background:white;border-radius:20px;padding:30px 26px;
+  border-top:4px solid var(--rose);
+  box-shadow:0 4px 24px rgba(212,96,122,.1);
+  transition:transform .3s;position:relative;overflow:hidden;
+}
+.mc::after{content:'';position:absolute;bottom:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:rgba(249,201,212,.2);pointer-events:none}
+.mc:hover{transform:translateY(-5px)}
+.mc-icon{font-size:36px;margin-bottom:12px}
+.mc h3{font-family:'Playfair Display',serif;font-size:19px;color:var(--rose);margin-bottom:9px}
+.mc p{font-size:14px;color:#7B3F60;line-height:1.75}
+
+/* big quote */
+.big-q{
+  max-width:680px;width:100%;
+  background:var(--deep-rose);border-radius:22px;
+  padding:36px 38px;text-align:center;
+  box-shadow:0 8px 32px rgba(139,32,64,.28);
+}
+.big-q blockquote{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(17px,4vw,22px);color:white;line-height:1.7}
+.big-q blockquote::before{content:'\201C';font-size:44px;color:var(--pink);line-height:0;vertical-align:-16px;margin-right:3px}
+.big-q blockquote::after{content:'\201D';font-size:44px;color:var(--pink);line-height:0;vertical-align:-16px;margin-left:3px}
+.big-q .q-from{font-family:'Caveat',cursive;font-size:16px;color:rgba(255,255,255,.6);margin-top:14px}
+
+/* harapan list */
+.hope-list{max-width:660px;width:100%;display:flex;flex-direction:column;gap:16px}
+.hope-item{display:flex;gap:14px;align-items:flex-start;background:white;border-radius:16px;padding:20px 22px;box-shadow:0 2px 14px rgba(212,96,122,.07)}
+.hope-num{min-width:34px;height:34px;border-radius:50%;background:var(--rose);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+.hope-text h4{font-family:'Playfair Display',serif;font-size:16px;color:#3D1A2E;margin-bottom:3px}
+.hope-text p{font-size:13px;color:#7B3F60;line-height:1.65}
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+#foot{
+  background:linear-gradient(160deg,#1a000a,#5a0820,#8B2040);
+  padding:80px 28px 60px;
+  display:flex;flex-direction:column;align-items:center;gap:20px;
+  text-align:center;position:relative;overflow:hidden;
+}
+#foot::before{content:'♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥';position:absolute;top:14px;font-size:16px;color:rgba(255,255,255,.07);white-space:nowrap;letter-spacing:18px;width:100%;text-align:center}
+.f-hearts{font-size:54px;animation:pulse 1.4s ease-in-out infinite}
+.f-title{font-family:'Playfair Display',serif;font-size:clamp(28px,7vw,52px);color:white;line-height:1.2;font-style:italic}
+.f-msg{font-size:15px;color:rgba(255,255,255,.78);max-width:480px;line-height:1.9}
+.f-love{font-size:15px;color:rgba(255,255,255,.7);font-style:italic}
+.f-from{font-family:'Caveat',cursive;font-size:24px;color:var(--gold-light);margin-top:4px}
+.f-deco{font-size:18px;letter-spacing:10px;color:rgba(255,255,255,.13)}
+
+/* ══ MUSIC FAB ══ */
+.mfab{
+  position:fixed;bottom:22px;right:18px;z-index:500;
+  width:50px;height:50px;border-radius:50%;
+  background:var(--deep-rose);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(139,32,64,.45);
+  font-size:20px;color:white;transition:transform .2s;
+}
+.mfab:hover{transform:scale(1.1)}
+#ytP{position:fixed;width:1px;height:1px;opacity:0;bottom:0;right:0;pointer-events:none}
+
+@media(max-width:500px){
+  .motiv-row{grid-template-columns:1fr}
+  .book-spread{max-width:100%}
+  .big-q{padding:24px 18px}
+}
+</style>
+</head>
+<body>
+
+<div class="petals" id="petals"></div>
+
+<!-- ════════ LOCK SCREEN ════════ -->
+<div id="lock">
+  <div class="lock-deco">🔒</div>
+  <div class="lock-title">Ada kejutan kecil<br>yang menunggumu di sini… 🌸<br><!-- [GANTI] teks lock screen --></div>
+  <div class="lock-sub">Masukkan kode rahasiamu</div>
+  <div class="pin-dots">
+    <div class="pin-dot" id="d0"></div><div class="pin-dot" id="d1"></div>
+    <div class="pin-dot" id="d2"></div><div class="pin-dot" id="d3"></div>
+  </div>
+  <div class="keypad" id="kpad">
+    <button class="key" data-n="1">1</button><button class="key" data-n="2">2</button><button class="key" data-n="3">3</button>
+    <button class="key" data-n="4">4</button><button class="key" data-n="5">5</button><button class="key" data-n="6">6</button>
+    <button class="key" data-n="7">7</button><button class="key" data-n="8">8</button><button class="key" data-n="9">9</button>
+    <button class="key" data-n="del">⌫</button><button class="key" data-n="0">0</button><button class="key" data-n="ok">OK</button>
+  </div>
+  <div class="pin-hint">Petunjuk: tanggal kita ketemu 💕<!-- [GANTI] petunjuk PIN --></div>
+  <div class="pin-err" id="perr"></div>
+</div>
+
+<!-- ════════════════════════════
+     SECTION 1 — CINEMATIC HERO
+════════════════════════════ -->
+<section id="s1">
+  <div class="hero-bg" id="heroBg">
+    <img src="img/safira.jpeg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;filter:brightness(.58) contrast(1.08)">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-usia">16<!-- [GANTI] angka usia --></div>
+  <div class="hero-usia-vis rev-r d2">16th<!-- [GANTI] angka usia tampil --></div>
+
+  <div class="hero-content">
+    <div class="hero-happy rev d1">HAPPY<br>BIRTHDAY!</div>
+    <div class="hero-name rev d2">Safira<!-- [GANTI] nama --></div>
+    <div class="hero-date rev d3">23 Juni 2026<!-- [GANTI] tanggal --></div>
+  </div>
+  <div class="hero-scroll-cue">
+    SCROLL
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     SECTION 2 — VINTAGE SCRAPBOOK
+════════════════════════════════════ -->
+<section id="s2">
+  <div class="s2-hdr">
+    <div class="rev s2-eye">Album Kenangan</div>
+    <h2 class="rev d1 s2-ttl">Scrapbook Tersayang 📖</h2>
+  </div>
+
+  <div class="sb-outer">
+    <div class="sb-track" id="sbT">
+
+      <!-- ▓▓ PAGE 1: COVER ▓▓ -->
+      <div class="sb-page">
+        <div class="book-spread">
+          <!-- LEFT: dark brown with heart frame -->
+          <div class="page-left">
+            <!-- star decorations -->
+            <div class="star-deco" style="top:12%;left:10%">★</div>
+            <div class="star-deco" style="top:20%;right:14%">✦</div>
+            <div class="star-deco" style="bottom:22%;left:8%">✦</div>
+            <div class="star-deco" style="bottom:14%;right:10%">★</div>
+            <div class="star-deco" style="top:50%;left:5%">✦</div>
+
+            <!-- Gold "Love You" text -->
+            <div class="gold-txt" style="position:absolute;top:14%;left:12%;font-size:clamp(18px,4vw,28px);line-height:1.2;z-index:6">
+              My Love<br><!-- [GANTI] kata kiri atas -->
+            </div>
+            <div class="gold-txt" style="position:absolute;bottom:16%;left:12%;font-size:clamp(18px,4vw,28px);z-index:6">
+              You<!-- [GANTI] kata kiri bawah -->
+            </div>
+
+            <!-- HEART FRAME (center left page) -->
+            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:5;width:min(38vw,150px);height:min(38vw,150px)">
+              <div style="position:relative;width:100%;height:100%">
+                <!-- doily ring -->
+                <div style="position:absolute;inset:-12px;border-radius:50%;border:8px double rgba(200,160,60,.5);pointer-events:none"></div>
+                <!-- heart shaped photo area -->
+                <div style="
+                  width:100%;height:100%;
+                  background:#1a0a05;
+                  border-radius:50%;
+                  border:4px solid var(--gold);
+                  overflow:hidden;
+                  display:flex;align-items:center;justify-content:center;
+                  box-shadow:0 0 0 6px rgba(200,160,60,.2);
+                ">
+                  <img src="img/safira8.jpeg" alt="Foto Safira" style="width:100%;height:100%;object-fit:cover"> 
+                  <div class="ph" style="background:#1a0a05">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    <span style="color:#666">FOTO COVER</span>
+                    <!-- [GANTI] foto utama bingkai hati -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SPINE -->
+          <div class="spine" aria-hidden="true">
+            <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+            <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+            <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+            <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+          </div>
+
+          <!-- RIGHT: lace parchment -->
+          <div class="page-right">
+            <div class="lace-border"></div>
+            <!-- bow top right -->
+            <div class="bow" style="top:8%;right:8%">🎀</div>
+            <div class="bow" style="top:44%;right:6%;font-size:18px">🎀</div>
+            <div class="bow" style="bottom:14%;right:8%;font-size:14px">🎀</div>
+
+            <!-- doily circle -->
+            <div class="doily" style="position:absolute;top:6%;left:50%;transform:translateX(-50%);width:min(28vw,90px);height:min(28vw,90px);z-index:4"></div>
+
+            <!-- FILM STRIP (right page) -->
+            <div class="film-strip" style="position:absolute;right:18%;top:18%;width:min(18vw,66px);z-index:5">
+              <div class="film-hole-row"><div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div></div>
+              <div class="film-frame" style="height:min(14vw,52px)">
+                <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                <!-- [GANTI] foto film 1 --></div>
+              </div>
+              <div class="film-hole-row"><div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div></div>
+              <div class="film-frame" style="height:min(14vw,52px)">
+                <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                <!-- [GANTI] foto film 2 --></div>
+              </div>
+              <div class="film-hole-row"><div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div></div>
+              <div class="film-frame" style="height:min(14vw,52px)">
+                <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                <!-- [GANTI] foto film 3 --></div>
+              </div>
+              <div class="film-hole-row"><div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div></div>
+            </div>
+
+            <!-- quote sticker bottom left -->
+            <div style="position:absolute;bottom:16%;left:22%;z-index:6;background:var(--cream2);border:1px solid rgba(150,120,60,.3);border-radius:4px;padding:8px 10px;max-width:100px;transform:rotate(3deg);box-shadow:1px 2px 6px rgba(0,0,0,.12)">
+              <div style="font-family:'Caveat',cursive;font-size:10px;color:#5a3a1a;line-height:1.5;font-style:italic">
+                "Semoga kamu bahagia terus"
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="page-label">1 / 4</div>
+      </div>
+
+      <!-- ▓▓ PAGE 2: FOTO & KENANGAN ▓▓ -->
+      <div class="sb-page">
+        <div class="book-spread">
+          <div class="page-left">
+            <div class="star-deco" style="top:10%;left:8%">★</div>
+            <div class="star-deco" style="bottom:18%;right:8%">✦</div>
+
+            <!-- big polaroid left page -->
+            <div class="polar" style="top:10%;left:50%;transform:translateX(-50%) rotate(-4deg);width:min(36vw,130px)">
+              <div class="ph2" style="height:min(36vw,130px)">
+                <img src="img/safira5.jpeg" alt="Momen Safira" style="width:100%;height:100%;object-fit:cover;">
+              </div>
+              <div class="polar-cap">momen cantik mu 💕<!-- [GANTI] caption --></div>
+            </div>
+
+            <div class="polar" style="bottom:12%;left:50%;transform:translateX(-55%) rotate(5deg);width:min(28vw,95px)">
+              <div class="ph2" style="height:min(28vw,100px)">
+                <img src="img/safira6.jpeg" alt="Foto 2" style="width:100%;height:100%;object-fit:cover;">
+              </div>
+              <div class="polar-cap">cantik bgt 😍<!-- [GANTI] --></div>
+            </div>
+
+            <!-- gold text -->
+            <div class="gold-txt" style="position:absolute;bottom:18%;right:8%;font-size:clamp(14px,3vw,18px);transform:rotate(-8deg);z-index:7">forever 💛<!-- [GANTI] --></div>
+          </div>
+
+          <div class="spine" aria-hidden="true">
+            <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+            <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+            <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+            <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+          </div>
+
+          <div class="page-right">
+            <div class="lace-border"></div>
+            <div class="bow" style="top:7%;right:7%">🎀</div>
+            <div class="bow" style="bottom:12%;right:6%;font-size:18px">🎀</div>
+
+            <!-- handwritten note card -->
+            <div style="position:absolute;top:14%;left:18%;z-index:6;background:#FFFBF0;border:1px solid #E8D8A0;padding:14px 16px;max-width:min(42vw,160px);transform:rotate(2deg);box-shadow:2px 3px 10px rgba(0,0,0,.14)">
+              <div style="font-family:'Caveat',cursive;font-size:12px;color:#3A2020;line-height:1.7">
+                Tetap selalu tersenyum sayangku dan berbahagia lah selalu 🌸
+              </div>
+              <div style="font-family:'Caveat',cursive;font-size:11px;color:#C9A84C;text-align:right;margin-top:6px">— B ⭐<!-- [GANTI] inisial --></div>
+            </div>
+
+            <!-- film strip right -->
+            <div class="film-strip" style="position:absolute;right:14%;bottom:16%;width:min(16vw,60px);z-index:5">
+              <div class="film-hole-row"><div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div></div>
+              <div class="film-frame" style="height:min(12vw,46px)"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/></svg><!-- [GANTI] film 4 --></div></div>
+              <div class="film-hole-row"><div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div></div>
+              <div class="film-frame" style="height:min(12vw,46px)"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/></svg><!-- [GANTI] film 5 --></div></div>
+              <div class="film-hole-row"><div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="page-label">2 / 4</div>
+      </div>
+
+      <!-- ▓▓ PAGE 3: SURAT ROMANTIS ▓▓ -->
+      <div class="sb-page">
+        <div class="book-spread">
+          <div class="page-left">
+            <div class="star-deco" style="top:8%;right:12%">★</div>
+            <div class="star-deco" style="bottom:16%;left:8%">✦</div>
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;z-index:5">
+              <div style="background:rgba(255,255,255,.06);border:1px solid rgba(200,160,60,.3);border-radius:4px;padding:18px 16px;font-family:'Caveat',cursive;line-height:1.75;color:rgba(255,255,255,.85);font-size:clamp(12px,2.5vw,15px)">
+                <div style="color:var(--gold);font-size:clamp(14px,3vw,18px);margin-bottom:10px">Sayangkuu,</div>
+                <p>Sebelum aku kenal kamu, aku tidak tahu kalau satu orang bisa mengubah segalanya. Tapi kamu hadir — hidupku jadi lebih hangat dan berwarna.</p>
+                <p style="margin-top:10px">Kamu adalah alasan aku ingin jadi lebih baik. Bukan karena tuntutan, tapi karena kamu layak mendapat yang terbaik.</p>
+                <p style="margin-top:10px">Cara kamu tertawa, cerita hal kecil seolah itu paling penting — itu yang selalu bikin aku rindu. ❤️</p>
+                <!-- [GANTI] isi surat romantis -->
+                <div style="color:var(--gold);text-align:right;margin-top:12px;font-size:13px">— Bintangmu ⭐<!-- [GANTI] nama --></div>
+              </div>
+            </div>
+          </div>
+          <div class="spine" aria-hidden="true">
+            <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+            <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+            <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+            <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+          </div>
+          <div class="page-right">
+            <div class="lace-border"></div>
+            <div class="bow" style="top:7%;right:7%">🎀</div>
+            <div class="bow" style="bottom:12%;right:8%;font-size:16px">🎀</div>
+            <div style="position:absolute;inset:20px 20px 20px 28px;display:flex;flex-direction:column;gap:10px;justify-content:center;z-index:5">
+              <!-- kesan cards -->
+              <div style="background:white;border-radius:10px;padding:10px 12px;border-left:3px solid var(--rose);box-shadow:1px 2px 8px rgba(0,0,0,.1)">
+                <div style="font-size:16px">😊</div>
+                <div style="font-family:'Caveat',cursive;font-size:12px;color:#8B2040;margin:2px 0">Senyummu yang manis</div>
+                <div style="font-size:10px;color:#888;line-height:1.5">kadang aku seneng dapatin kmu yang semanis gula tapi juga cemburu.<!-- [GANTI] kesan 1 --></div>
+              </div>
+              <div style="background:white;border-radius:10px;padding:10px 12px;border-left:3px solid #C9B8D4;box-shadow:1px 2px 8px rgba(0,0,0,.1)">
+                <div style="font-size:16px">💬</div>
+                <div style="font-family:'Caveat',cursive;font-size:12px;color:#8B2040;margin:2px 0">Cara kamu cerita</div>
+                <div style="font-size:10px;color:#888;line-height:1.5">Aku siap buat jadi tempat cerita mu.<!-- [GANTI] kesan 2 --></div>
+              </div>
+              <div style="background:white;border-radius:10px;padding:10px 12px;border-left:3px solid #A8C5A0;box-shadow:1px 2px 8px rgba(0,0,0,.1)">
+                <div style="font-size:16px">💪</div>
+                <div style="font-family:'Caveat',cursive;font-size:12px;color:#8B2040;margin:2px 0">Ketangguhanmu</div>
+                <div style="font-size:10px;color:#888;line-height:1.5">Tetap semangat terus sayang, jangan pernah menyerah.<!-- [GANTI] kesan 3 --></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="page-label">3 / 4</div>
+      </div>
+
+      <!-- ▓▓ PAGE 4: CLOSING ▓▓ -->
+      <div class="sb-page">
+        <div class="book-spread">
+          <div class="page-left" style="background:linear-gradient(145deg,#1a000a,#5a0820)">
+            <div class="star-deco" style="top:10%;left:8%;font-size:18px;color:rgba(200,160,60,.2)">★</div>
+            <div class="star-deco" style="top:18%;right:10%;font-size:14px;color:rgba(200,160,60,.15)">✦</div>
+            <div class="star-deco" style="bottom:20%;right:8%;font-size:16px;color:rgba(200,160,60,.2)">★</div>
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:5;padding:20px;text-align:center">
+              <div style="font-size:44px;animation:pulse 1.4s ease-in-out infinite">❤️</div>
+              <div class="gold-txt" style="font-size:clamp(20px,5vw,32px);line-height:1.3">Untuk Safira,<br>yang terbaik.<!-- [GANTI] judul closing --></div>
+              <div style="font-size:11px;color:rgba(255,255,255,.65);line-height:1.7;font-family:'Caveat',cursive;font-size:13px">
+                Semoga panjang umur,dan diberikan rezeki yang melimpah,dan semoga makin bertambah nya usia bikin kmu jadi anak yang rajin dan sholeha.<!-- [GANTI] pesan closing scrapbook -->
+              </div>
+              <div class="gold-txt" style="font-size:16px;margin-top:4px">— Bintangmu ⭐<!-- [GANTI] --></div>
+            </div>
+          </div>
+          <div class="spine" aria-hidden="true">
+            <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+            <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+            <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+            <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+          </div>
+          <div class="page-right">
+            <div class="lace-border"></div>
+            <div class="bow" style="top:7%;right:7%;font-size:28px">🎀</div>
+            <div class="bow" style="bottom:10%;right:7%;font-size:22px">🎀</div>
+            <!-- big heart sticker center right -->
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:5">
+              <div style="font-size:clamp(60px,16vw,100px);opacity:.3">❤️</div>
+            </div>
+            <!-- doily -->
+            <div class="doily" style="position:absolute;top:10%;left:18%;width:min(28vw,80px);height:min(28vw,80px);z-index:4"></div>
+            <div class="doily" style="position:absolute;bottom:10%;left:20%;width:min(20vw,60px);height:min(20vw,60px);z-index:4"></div>
+          </div>
+        </div>
+        <div class="page-label">4 / 4</div>
+      </div>
+
+    </div><!-- /sb-track -->
+    <div class="swipe-h" id="sh">← Geser untuk buka →</div>
+  </div>
+
+  <!-- SB NAV -->
+  <div class="sb-nav">
+    <button class="sb-btn" id="sbP" disabled>‹</button>
+    <div class="sb-dots" id="sbD"></div>
+    <button class="sb-btn" id="sbN">›</button>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     SECTION 3 — MOTIVASI
+════════════════════════════════════ -->
+<section id="s3">
+  <div class="s3-hdr">
+    <div class="rev s3-eye">Semangat & Doa</div>
+    <h2 class="rev d1 s3-ttl">Untuk Safira Tercinta 🌷</h2>
+  </div>
+
+  <div class="motiv-row">
+    <div class="mc rev-l d1">
+      <div class="mc-icon">🌟</div>
+      <h3>Kamu Lebih Kuat dari yang Kamu Kira</h3>
+      <p>Setiap hal berat yang pernah kamu lewati adalah bukti betapa tangguhnya dirimu. Jangan pernah meragukan kemampuanmu — aku selalu melihat seseorang yang luar biasa dalam dirimu.<!-- [GANTI] motivasi 1 --></p>
+    </div>
+    <div class="mc rev d2">
+      <div class="mc-icon">🌸</div>
+      <h3>Tumbuh dengan Cantik</h3>
+      <p>Di usiamu yang baru ini, semoga kamu semakin berkembang jadi versi terbaik dirimu — bukan karena tekanan siapapun, tapi karena kamu tahu betapa berharganya dirimu sendiri.<!-- [GANTI] motivasi 2 --></p>
+    </div>
+    <div class="mc rev-r d1">
+      <div class="mc-icon">☀️</div>
+      <h3>Cahaya yang Tidak Pernah Padam</h3>
+      <p>Di hari apapun — cerah maupun mendung — kamu selalu punya cahayamu sendiri. Jangan biarkan apapun memadamkan itu. Dunia butuh sinarmu, Safira.<!-- [GANTI] motivasi 3 --></p>
+    </div>
+  </div>
+
+  <!-- big quote -->
+  <div class="big-q rev d2" style="max-width:680px;width:90%">
+    <blockquote>Kamu bukan hanya pilihan — kamu adalah rumah. Tempat yang selalu ingin aku pulang, di hari apapun, dalam kondisi apapun.<!-- [GANTI] kutipan utama --></blockquote>
+    <div class="q-from">— Bintang, untuk Safira tercinta<!-- [GANTI] nama --></div>
+  </div>
+
+  <!-- harapan -->
+  <div class="hope-list">
+    <div class="hope-item rev-l d2">
+      <div class="hope-num">1</div>
+      <div class="hope-text">
+        <h4>Selalu Sehat & Bahagia</h4>
+        <p>Semoga Tuhan selalu menjaga kesehatanmu dan mengisi setiap harimu dengan kebahagiaan yang nyata, bukan sekadar tawa biasa.<!-- [GANTI] harapan 1 --></p>
+      </div>
+    </div>
+    <div class="hope-item rev d3">
+      <div class="hope-num">2</div>
+      <div class="hope-text">
+        <h4>Semua Mimpimu Terwujud</h4>
+        <p>Apapun yang kamu kejar, semoga tercapai dengan cara yang indah dan melebihi ekspektasimu. Kamu layak mendapatkan yang terbaik.<!-- [GANTI] harapan 2 --></p>
+      </div>
+    </div>
+    <div class="hope-item rev-r d2">
+      <div class="hope-num">3</div>
+      <div class="hope-text">
+        <h4>Kita Terus Tumbuh Bersama</h4>
+        <p>Dan harapan yang paling aku jaga — semoga kita terus saling sayang dan membangun cerita yang semakin indah setiap harinya. ❤️<!-- [GANTI] harapan 3 --></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     FOOTER
+════════════════════════════════════ -->
+<footer id="foot">
+  <div class="f-hearts rev-s">❤️</div>
+  <div class="f-title rev d1">Selamat ulang tahun,<br>belahan hatiku 🌸<!-- [GANTI] judul footer --></div>
+  <div class="f-msg rev d2">
+    Semoga 16 tahunmu menjadi pembuka dari bab paling indah dalam hidupmu.
+    Dan aku ingin terus ada di setiap lembar cerita itu bersamamu, untuk selamanya.<!-- [GANTI] pesan footer -->
+  </div>
+  <div class="f-love rev d3">Aku cinta kamu, kemarin, hari ini, dan selamanya.</div>
+  <div class="f-from rev d4">— Dari Bintangmu ⭐<!-- [GANTI] nama pengirim --></div>
+  <div class="f-deco rev d5">♥ ♥ ♥ ♥ ♥</div>
+</footer>
+
+<!-- MUSIC -->
+<button class="mfab" id="mBtn">
+  <span id="mNote">♫</span>
+</button>
+<!-- [GANTI] ID YouTube "Yang Sempurna - Andra and the Backbone" -->
+<iframe id="ytP" src="https://www.youtube.com/embed/I8Cj5lWKvEw?enablejsapi=1&autoplay=0&loop=1&playlist=I8Cj5lWKvEw" allow="autoplay" frameborder="0"></iframe>
+
+<script>
+/* PETALS */
+const pc=document.getElementById('petals');
+const pC=['#FFB6C1','#F48FB1','#F9C9D4','#C9B8D4','#D4A853'];
+for(let i=0;i<26;i++){
+  const p=document.createElement('div');p.className='petal';
+  const c=pC[i%pC.length];
+  p.style.cssText=`left:${Math.random()*100}vw;width:${8+Math.random()*10}px;height:${10+Math.random()*12}px;background:radial-gradient(ellipse at 30% 30%,${c},${c}88);opacity:${.25+Math.random()*.45};animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*16}s`;
+  pc.appendChild(p);
+}
+
+/* PIN — [GANTI] kode PIN di bawah */
+const SECRET='1125';
+let inp='';
+const dots=[0,1,2,3].map(i=>document.getElementById('d'+i));
+const perr=document.getElementById('perr');
+function updD(){dots.forEach((d,i)=>d.classList.toggle('on',i<inp.length))}
+document.getElementById('kpad').addEventListener('click',e=>{
+  const b=e.target.closest('.key');if(!b)return;
+  const n=b.dataset.n;
+  if(n==='del'){inp=inp.slice(0,-1);perr.textContent='';}
+  else if(n==='ok'){chk();return;}
+  else if(inp.length<4)inp+=n;
+  updD();if(inp.length===4)setTimeout(chk,220);
+});
+function chk(){
+  if(inp===SECRET){
+    document.getElementById('lock').classList.add('out');
+    setTimeout(()=>{
+      document.getElementById('lock').style.display='none';
+      document.body.style.overflow='';
+      tryPlay();initRev();
+    },750);
+  }else{
+    perr.textContent='Kode salah, coba lagi sayang 🌸';
+    perr.style.animation='none';void perr.offsetWidth;perr.style.animation='shake .35s ease';
+    inp='';updD();
+  }
+}
+document.body.style.overflow='hidden';
+
+/* SCROLL REVEAL */
+function initRev(){
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
+  },{threshold:.15});
+  document.querySelectorAll('.rev,.rev-l,.rev-r,.rev-s').forEach(el=>io.observe(el));
+  // trigger hero elements immediately
+  document.querySelectorAll('#s1 .rev,#s1 .rev-r').forEach(el=>el.classList.add('in'));
+}
+
+/* SCRAPBOOK */
+const PAGES=4;let cur=0;
+const sbT=document.getElementById('sbT');
+const sbP=document.getElementById('sbP');
+const sbN=document.getElementById('sbN');
+const sbD=document.getElementById('sbD');
+for(let i=0;i<PAGES;i++){
+  const d=document.createElement('div');d.className='sb-dot'+(i===0?' on':'');
+  d.onclick=()=>go(i);sbD.appendChild(d);
+}
+function go(n){
+  cur=Math.max(0,Math.min(PAGES-1,n));
+  sbT.style.transform=`translateX(-${cur*100}vw)`;
+  sbP.disabled=cur===0;sbN.disabled=cur===PAGES-1;
+  sbD.querySelectorAll('.sb-dot').forEach((d,i)=>d.classList.toggle('on',i===cur));
+}
+sbP.onclick=()=>go(cur-1);sbN.onclick=()=>go(cur+1);
+
+// swipe
+let tx=0;
+const sbo=document.getElementById('s2');
+sbo.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+sbo.addEventListener('touchend',e=>{
+  const d=tx-e.changedTouches[0].clientX;
+  if(Math.abs(d)>50){d>0?go(cur+1):go(cur-1);}
+  document.getElementById('sh').classList.add('gone');
+},{passive:true});
+sbN.addEventListener('click',()=>document.getElementById('sh').classList.add('gone'),{once:true});
+
+/* MUSIC */
+const mb=document.getElementById('mBtn');
+const mn=document.getElementById('mNote');
+const yp=document.getElementById('ytP');
+let playing=false;
+function tryPlay(){
+  yp.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}','*');
+  playing=true;mn.textContent='♬';
+}
+mb.onclick=()=>{
+  yp.contentWindow.postMessage(`{"event":"command","func":"${playing?'pauseVideo':'playVideo'}","args":""}`, '*');
+  playing=!playing;mn.textContent=playing?'♬':'♫';
+};
+</script>
+</body>
+</html>
